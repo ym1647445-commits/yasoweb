@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>YASO – Web Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050014;
+      --gold: #facc6b;
+      --purple: #a855f7;
+      --cyan: #22d3ee;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Cairo", system-ui, sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at 0% 0%, #1e293b 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #4c1d95 0, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      padding: 10px 6%;
+      background: rgba(5, 0, 20, 0.86);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.5);
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 20px;
+      background: linear-gradient(120deg, var(--gold), var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .lang-btn {
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-inline-start: 8px;
+      transition: 0.2s;
+    }
+    .lang-btn:hover {
+      background: var(--gold);
+      color: #020617;
+    }
+
+    .btn-login {
+      margin-inline-start: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      color: #020617;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      text-decoration: none;
+      box-shadow: 0 0 14px rgba(250, 204, 107, 0.9);
+    }
+
+    main {
+      padding-top: 70px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: calc(100vh - 70px);
+      padding: 70px 6% 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+    .hero-text h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+    .hero-text h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: var(--cyan);
+    }
+    .hero-text p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-main,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      display: inline-block;
+    }
+    .btn-main {
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      color: #020617;
+      box-shadow: 0 0 18px rgba(250, 204, 107, 0.7);
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.7);
+    }
+
+    .hero-robot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-robot-inner {
+      width: 260px;
+      height: 260px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top, #1d253b 0, transparent 55%),
+        radial-gradient(circle at bottom, #4c1d95 0, transparent 55%),
+        #020617;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 0 30px rgba(15, 23, 42, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-robot-inner::after {
+      content: "YASO BOT";
+      position: absolute;
+      bottom: 10px;
+      inset-inline: 0;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Simple robot in hero (static) */
+    .mini-robot {
+      width: 120px;
+      aspect-ratio: 3/4;
+      position: relative;
+    }
+    .m-head {
+      position: absolute;
+      top: 0;
+      inset-inline: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 55px;
+      background: #020617;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(250, 204, 107, 0.7);
+    }
+    .m-face {
+      position: absolute;
+      inset: 8px;
+      background: #020617;
+      border-radius: 10px;
+      box-shadow: inset 0 0 14px #0f172a;
+    }
+    .m-eye {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 8px;
+      border-radius: 12px;
+      background: #0f172a;
+      box-shadow: 0 0 6px #0f172a;
+    }
+    .m-eye::before {
+      content: "";
+      position: absolute;
+      inset: 1px 2px;
+      border-radius: inherit;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .m-eye.left {
+      inset-inline-start: 16px;
+      transform: translateY(-50%);
+    }
+    .m-eye.right {
+      inset-inline-end: 16px;
+      transform: translateY(-50%);
+    }
+    .m-body {
+      position: absolute;
+      top: 58px;
+      inset-inline: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 70px;
+      background: #020617;
+      border-radius: 18px;
+      border: 2px solid rgba(148, 163, 184, 0.8);
+      box-shadow: 0 0 16px rgba(148, 163, 184, 0.7);
+    }
+    .m-body-line {
+      position: absolute;
+      inset-inline: 14px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      top: 18px;
+    }
+    .m-body-badge {
+      position: absolute;
+      bottom: 10px;
+      inset-inline: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid var(--cyan);
+    }
+    .m-arm {
+      position: absolute;
+      top: 70px;
+      width: 16px;
+      height: 40px;
+      background: #020617;
+      border-radius: 999px;
+      border: 2px solid rgba(148, 163, 184, 0.7);
+    }
+    .m-arm.left {
+      inset-inline-start: 5px;
+    }
+    .m-arm.right {
+      inset-inline-end: 5px;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 6%;
+    }
+    .sec-title {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: radial-gradient(circle at top, #1e293b55 0, transparent 55%),
+        rgba(11, 2, 32, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      border-radius: 18px;
+      padding: 14px 12px;
+      font-size: 13px;
+      box-shadow: 0 0 18px rgba(15, 23, 42, 0.9);
+    }
+    .card h4 {
+      margin-bottom: 6px;
+      color: var(--cyan);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 16px 6%;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+      .hero-text,
+      .hero-robot {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">YASO Developer</div>
+    <nav>
+      <a href="#hero" id="navHome">الرئيسية</a>
+      <a href="#services" id="navServices">الخدمات</a>
+      <a href="#projects" id="navProjects">المشاريع</a>
+      <a href="#contact" id="navContact">تواصل</a>
+    </nav>
+    <div style="display:flex;align-items:center;">
+      <button class="lang-btn" id="langBtn">EN</button>
+      <a href="auth.html" class="btn-login" id="navLogin">تسجيل الدخول</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <h1 id="heroTitle">YASO – مطوّرة واجهات ويب</h1>
+        <h2 id="heroSubtitle">أحوّل فكرتك إلى تجربة رقمية حقيقية ✨</h2>
+        <p id="heroText">
+          أقدّم تصميم وتطوير مواقع تفاعلية حديثة، بخبرة في HTML, CSS, JavaScript
+          مع لمسة نيون ذهبية تليق بالبراند الخاص بك.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-main" id="btnHeroProjects">معرض الأعمال</a>
+          <a href="#contact" class="btn-ghost" id="btnHeroContact">تواصل الآن</a>
+        </div>
+      </div>
+
+      <div class="hero-robot">
+        <div class="hero-robot-inner">
+          <div class="mini-robot">
+            <div class="m-head">
+              <div class="m-face">
+                <div class="m-eye left"></div>
+                <div class="m-eye right"></div>
+              </div>
+            </div>
+            <div class="m-body">
+              <div class="m-body-line"></div>
+              <div class="m-body-badge"></div>
+            </div>
+            <div class="m-arm left"></div>
+            <div class="m-arm right"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2 class="sec-title" id="servicesTitle">الخدمات</h2>
+      <p class="sec-sub" id="servicesSub">
+        باقات مختلفة لتصميم وتطوير المواقع والمتاجر الإلكترونية بما يناسب مشروعك أو دراستك.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h4 id="service1Title">مواقع تعريفية وشركات</h4>
+          <p id="service1Text">
+            صفحة أو أكثر تعرف بشركتك أو مشروعك، بتصميم متجاوب وسريع، مع زر تواصل مباشر.
+          </p>
+        </div>
+        <div class="card">
+          <h4 id="service2Title">متاجر إلكترونية</h4>
+          <p id="service2Text">
+            واجهة متجر كاملة تعرض المنتجات، مع تصميم جذاب وتجربة سهلة للمستخدمين.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="sec-title" id="projectsTitle">المشاريع</h2>
+      <p class="sec-sub" id="projectsSub">
+        أمثلة على أنواع المشاريع التي يمكن تنفيذها، من صفحات هبوط إلى مواقع كاملة.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h4 id="proj1Title">Landing Page</h4>
+          <p id="proj1Text">
+            صفحة هبوط ترويجية لمشروع أو دورة أو منتج، مع زر واضح للتواصل أو التسجيل.
+          </p>
+        </div>
+        <div class="card">
+          <h4 id="proj2Title">موقع تعليمي أو شخصي</h4>
+          <p id="proj2Text">
+            موقع بسيط يعرض معلومات، دروس، أو بورتفوليو أعمالك في مكان واحد منظم.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="sec-title" id="contactTitle">تواصل</h2>
+      <p class="sec-sub" id="contactSub">
+        جاهزة للتعاون على مشروعك الجاي أو تطوير فكرة عندك لموقع حقيقي.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h4 id="whatsTitle">واتساب</h4>
+          <p id="whatsText">
+            راسليني مباشرة على واتساب للاتفاق على التفاصيل.
+          </p>
+          <a href="https://wa.me/201109755332" class="btn-main" style="display:inline-block;margin-top:6px;">WhatsApp</a>
+        </div>
+        <div class="card">
+          <h4 id="fbTitle">فيسبوك</h4>
+          <p id="fbText">
+            تقدر تشوفيني أو تبعت رسالة من خلال فيسبوك.
+          </p>
+          <a href="https://www.facebook.com/share/1CsVi6hwqa/" class="btn-main" style="display:inline-block;margin-top:6px;">Facebook</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    YASO Developer – Gold ✕ Neon Web Experiences
+  </footer>
+
+  <script>
+    // لغة عامة للصفحة الرئيسية
+    let lang = localStorage.getItem("yaso_lang") || "ar";
+    const langBtn = document.getElementById("langBtn");
+
+    function applyLang() {
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      if (lang === "ar") {
+        langBtn.textContent = "EN";
+        document.getElementById("navHome").textContent = "الرئيسية";
+        document.getElementById("navServices").textContent = "الخدمات";
+        document.getElementById("navProjects").textContent = "المشاريع";
+        document.getElementById("navContact").textContent = "تواصل";
+        document.getElementById("navLogin").textContent = "تسجيل الدخول";
+
+        heroTitle.textContent = "YASO – مطوّرة واجهات ويب";
+        heroSubtitle.textContent = "أحوّل فكرتك إلى تجربة رقمية حقيقية ✨";
+        heroText.textContent =
+          "أقدّم تصميم وتطوير مواقع تفاعلية حديثة، بخبرة في HTML, CSS, JavaScript مع لمسة نيون ذهبية تليق بالبراند الخاص بك.";
+        btnHeroProjects.textContent = "معرض الأعمال";
+        btnHeroContact.textContent = "تواصل الآن";
+
+        servicesTitle.textContent = "الخدمات";
+        servicesSub.textContent =
+          "باقات مختلفة لتصميم وتطوير المواقع والمتاجر الإلكترونية بما يناسب مشروعك أو دراستك.";
+        service1Title.textContent = "مواقع تعريفية وشركات";
+        service1Text.textContent =
+          "صفحة أو أكثر تعرف بشركتك أو مشروعك، بتصميم متجاوب وسريع، مع زر تواصل مباشر.";
+        service2Title.textContent = "متاجر إلكترونية";
+        service2Text.textContent =
+          "واجهة متجر كاملة تعرض المنتجات، مع تصميم جذاب وتجربة سهلة للمستخدمين.";
+
+        projectsTitle.textContent = "المشاريع";
+        projectsSub.textContent =
+          "أمثلة على أنواع المشاريع التي يمكن تنفيذها، من صفحات هبوط إلى مواقع كاملة.";
+        proj1Title.textContent = "Landing Page";
+        proj1Text.textContent =
+          "صفحة هبوط ترويجية لمشروع أو دورة أو منتج، مع زر واضح للتواصل أو التسجيل.";
+        proj2Title.textContent = "موقع تعليمي أو شخصي";
+        proj2Text.textContent =
+          "موقع بسيط يعرض معلومات، دروس، أو بورتفوليو أعمالك في مكان واحد منظم.";
+
+        contactTitle.textContent = "تواصل";
+        contactSub.textContent =
+          "جاهزة للتعاون على مشروعك الجاي أو تطوير فكرة عندك لموقع حقيقي.";
+        whatsTitle.textContent = "واتساب";
+        whatsText.textContent =
+          "راسليني مباشرة على واتساب للاتفاق على التفاصيل.";
+        fbTitle.textContent = "فيسبوك";
+        fbText.textContent =
+          "تقدر تشوفيني أو تبعت رسالة من خلال فيسبوك.";
+      } else {
+        langBtn.textContent = "AR";
+        document.getElementById("navHome").textContent = "Home";
+        document.getElementById("navServices").textContent = "Services";
+        document.getElementById("navProjects").textContent = "Projects";
+        document.getElementById("navContact").textContent = "Contact";
+        document.getElementById("navLogin").textContent = "Login";
+
+        heroTitle.textContent = "YASO – Web Developer";
+        heroSubtitle.textContent = "I turn your idea into a real experience ✨";
+        heroText.textContent =
+          "I build modern, responsive and animated websites using HTML, CSS and JavaScript, with a clean gold and neon touch.";
+        btnHeroProjects.textContent = "View Projects";
+        btnHeroContact.textContent = "Contact Me";
+
+        servicesTitle.textContent = "Services";
+        servicesSub.textContent =
+          "Different packages for landing pages, company websites and online stores.";
+        service1Title.textContent = "Business & Portfolio Websites";
+        service1Text.textContent =
+          "Responsive websites to showcase your brand, services or personal portfolio.";
+        service2Title.textContent = "Online Stores";
+        service2Text.textContent =
+          "Store-like frontends ready to present products with modern UI.";
+
+        projectsTitle.textContent = "Projects";
+        projectsSub.textContent =
+          "Examples of what I can create – from landing pages to full experiences.";
+        proj1Title.textContent = "Landing Page";
+        proj1Text.textContent =
+          "Promotional landing page for a product or course with a clear CTA.";
+        proj2Title.textContent = "Personal / Study Website";
+        proj2Text.textContent =
+          "Simple multi-section site to present information or showcase your work.";
+
+        contactTitle.textContent = "Contact";
+        contactSub.textContent =
+          "Let’s work together on your next idea or upgrade your current project.";
+        whatsTitle.textContent = "WhatsApp";
+        whatsText.textContent =
+          "Send me a message on WhatsApp to discuss details.";
+        fbTitle.textContent = "Facebook";
+        fbText.textContent =
+          "You can view my profile or send a message via Facebook.";
+      }
+    }
+
+    langBtn.addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("yaso_lang", lang);
+      applyLang();
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
